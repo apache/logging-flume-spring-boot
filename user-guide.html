@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Flume Spring Boot User Guide :: Apache Flume Spring Boot</title>
+    <link rel="canonical" href="https://logging.apache.org/flume/2.x/spring-boot/user-guide.html">
+    <meta name="generator" content="Antora 3.2.1">
+    <link rel="stylesheet" href="./_/css/site.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://logging.apache.org/flume/2.x/spring-boot">Apache Flume Spring Boot</a>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#">Home</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Products</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Product A</a>
+            <a class="navbar-item" href="#">Product B</a>
+            <a class="navbar-item" href="#">Product C</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Services</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Service A</a>
+            <a class="navbar-item" href="#">Service B</a>
+            <a class="navbar-item" href="#">Service C</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <span class="control">
+            <a class="button is-primary" href="#">Download</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="ROOT" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="index.html">Apache Flume Spring Boot</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="index.html">Home</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="1">
+    <a class="nav-link" href="user-guide.html">User Guide</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="download.html">Download</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="release-notes.html">Release Notes</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="source.html">Source Repository</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="/flume/2.x/index.html">Apache Flume</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Apache Flume Spring Boot</span>
+    <span class="version"></span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="index.html">Apache Flume Spring Boot</a></div>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="index.html">Apache Flume Spring Boot</a></li>
+    <li><a href="user-guide.html">User Guide</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="2">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Flume Spring Boot User Guide</h1>
+<div class="sect1">
+<h2 id="spring-boot-setup"><a class="anchor" href="#spring-boot-setup"></a>Spring Boot Setup</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Apache Flume provides the flume-spring-boot module to provide support for packaging and
+configuring an application using Spring Boot. Version 2.0.0 or greater of flume-spring-boot
+should be used.</p>
+</div>
+<div class="paragraph">
+<p>Flume "normally" follows a paradigm where each component implements the Configurable
+interface and must implement the configure method to configure itself by retrieving
+the configuration attributes from its Context&#8217;s properties. In contrast,
+Spring and Spring Boot normally rely on dependency injection. where the configuration
+values are set into the object being configured either as constructor parameters or
+via setter methods.</p>
+</div>
+<div class="paragraph">
+<p>Flume&#8217;s integration with Spring Boot provides support to configure Flume components
+in the application&#8217;s properties via the normal application.yml. Unlike Flume&#8217;s
+default method of configuring however, only component attributes are specified in
+the application.yml. Wiring components together, and thus defining the flows, is
+handled via Spring&#8217;s Java configuration.</p>
+</div>
+<div class="sect2">
+<h3 id="_creating_the_application"><a class="anchor" href="#_creating_the_application"></a>Creating the application</h3>
+<div class="paragraph">
+<p>Flume&#8217;s Spring Boot support provides the main class to be configured with spring as
+<span class="title-ref">org.apache.flume.spring.boot.FlumeApplication</span>. Flume applications that use Spring
+Boot should configure the Spring Boot Maven plugin with that as the main class as in:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>&lt;execution&gt;
+  &lt;id&gt;repackage&lt;/id&gt;
+  &lt;goals&gt;
+    &lt;goal&gt;repackage&lt;/goal&gt;
+  &lt;/goals&gt;
+  &lt;configuration&gt;
+    &lt;executable&gt;true&lt;/executable&gt;
+    &lt;mainClass&gt;org.apache.flume.spring.boot.FlumeApplication&lt;/mainClass&gt;
+  &lt;/configuration&gt;
+&lt;/execution&gt;</pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_component_scanning"><a class="anchor" href="#_component_scanning"></a>Component Scanning</h3>
+<div class="paragraph">
+<p>Spring Boot will automatically locate all the Spring components provided by Flume.
+However, in order for the Flume application to be configured Spring needs the
+configuration and package names used by the application in order for Spring to locate
+these components.This is accomplished in the application by providing a META-INF/spring.factories
+file that enables auto configuration for one class that will then provide the component
+scanning information for the rest of the application. For example:</p>
+</div>
+<div class="paragraph">
+<p>META-INF/spring.factories:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>org.springframework.boot.autoconfigure.EnableAutoConfiguration=com.sample.myapp.config.AppConfig</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>com.sample.config.AppConfig.java:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>package com.sample.myapp.config;
+
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+@ComponentScan(basePackages="com.sample.myapp")
+public class MyConfiguration {
+
+}</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This will result in all classes in the <span class="title-ref">com.sample.myapp</span> package and
+it`s sub-packages being scanned by Spring for components to be included. Note
+that classes found there may also use Spring&#8217;s <span class="title-ref">@Import</span> annotation to include
+classes in other packages.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_component_wiring"><a class="anchor" href="#_component_wiring"></a>Component Wiring</h3>
+<div class="paragraph">
+<p>Flume&#8217;s Spring Boot support will automatically gather all the defined Channels,
+SourceRunners, and SinkRunners and start them. To do that they all must first
+be created as Spring Singletons using the Spring <span class="title-ref">@Bean</span> annotation in a class
+containing the <span class="title-ref">@Configuration</span> annotation on the class declaration and then
+initialize them just as the "normal" FlumeApplication class does. To define
+these components an application should provide a Configuration class that
+creates these Flume components. An example configuration that generates
+sequence numbers, writes them to a MemoryChannel and then consumes these events
+without publishing them anywhere would look like:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>@Configuration
+@ComponentScan(basePackages="com.sample.myapp")
+public class AppConfig extends AbstractFlumeConfiguration {
+
+  @Bean
+  @ConfigurationProperties(prefix = "flume.sources.source1")
+  public Map&lt;String, String&gt; source1Properties() {
+    return new HashMap&lt;&gt;();
+  }
+
+  @Bean
+  @ConfigurationProperties(prefix = "flume.channels.channel1")
+  public Map&lt;String, String&gt; channel1Properties() {
+    return new HashMap&lt;&gt;();
+  }
+
+  @Bean
+  public Channel memoryChannel(Map&lt;String, String&gt; channel1Properties) {
+    return configureChannel("channel1", MemoryChannel.class, channel1Properties);
+  }
+
+  @Bean
+  public SourceRunner seqSource(Channel memoryChannel, Map&lt;String, String&gt; source1Properties) {
+    ChannelSelector selector = new ReplicatingChannelSelector();
+    selector.setChannels(listOf(memoryChannel));
+    return configureSource("source1", SequenceGeneratorSource.class, selector,
+        source1Properties);
+  }
+
+  @Bean
+  public SinkRunner nullSink(Channel memoryChannel) {
+    Sink sink = configureSink("null", NullSink.class, memoryChannel,null);
+    return createSinkRunner(configureSinkProcessor(null, DefaultSinkProcessor.class,
+        listOf(sink)));
+  }
+}</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The configuration for this set of components might look like:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>spring:
+  application:
+    name: flume-test
+
+server:
+  port: 41414
+
+flume:
+  metrics: http
+  sources:
+    source1:
+      totalEvents: 10000
+  channels:
+    channel1:
+      capacity: 10000</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This would result in an application named "flume-test" that listens on port 41414 for the /metrics endpoint.
+10,000 events would be written to the channel. These events would be consumed by the NullSink. The Configuration
+class should extend AbstractFlumeConfiguration, as shown here, to be able to use the helper classes that
+construct the appropriate Flume components.</p>
+</div>
+<div class="paragraph">
+<p>Note that all Spring Boot facilities are available to Flume applications configured this way.</p>
+</div>
+<div class="paragraph">
+<p>SinkGroups and Sinks may also be configured in a similar fashion as in:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>flume:
+  sinkGroups:
+    rrobin:
+       backoff: true
+       selector: round_robin
+       "selector.maxTimeOut": 30000
+
+  sinks:
+    avroSinks:
+      avroSink1:
+        hostname: 192.168.10.10
+        port: 4141
+        batch-size: 100
+        compression-type: deflate
+      avroSink2:
+        hostname: 192.168.10.11
+        port: 4141
+        batch-size: 100
+        compression-type: deflate</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>These would be configured in the Java config with:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>@Bean
+@ConfigurationProperties(prefix = "flume.sink-groups.rrobin")
+public Map&lt;String, String&gt; rrobinProperties() {
+    return new HashMap&lt;&gt;();
+}
+
+@Bean
+@ConfigurationProperties(prefix = "flume.sinks.avro-sinks")
+public Map&lt;String, AvroSinkConfiguration&gt; avroSinksProperties() {
+    return new HashMap&lt;&gt;();
+}
+
+@Bean
+public List&lt;Sink&gt; avroSinks(final Channel avroFileChannel,
+    final Map&lt;String, AvroSinkConfiguration&gt; avroSinksProperties) {
+    List&lt;Sink&gt; sinks = new ArrayList&lt;&gt;();
+    for (Map.Entry&lt;String, AvroSinkConfiguration&gt; entry : avroSinksProperties.entrySet()) {
+        sinks.add(configureSink(entry.getKey(), AvroSink.class, avroFileChannel,
+            entry.getValue().getProperties()));
+    }
+    return sinks;
+}
+
+@Bean
+public SinkRunner avroSinkRunner(final Map&lt;String, String&gt; rrobinProperties, final List&lt;Sink&gt; avroSinks) {
+    return createSinkRunner(
+        configureSinkProcessor(rrobinProperties, LoadBalancingSinkProcessor.class, avroSinks));
+}</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Note that the attribute names specified for the sources, channels, and sink groups must match the attribute names
+specified for the components in other portions of this documentation.</p>
+</div>
+<div class="paragraph">
+<p>It is important to note that a concrete class was used to capture the data for the Avro Sinks. When a simple Map
+is used Spring seems to get confused with the nested Maps. The <span class="title-ref">AvroSinkConfiguration</span> class would look like:</p>
+</div>
+<div class="literalblock">
+<div class="content">
+<pre>public class AvroSinkConfiguration {
+
+   private String hostName;
+   private int port;
+   private int batchSize;
+   private String compressionType;
+
+   public String getHostName() {
+      return hostName;
+   }
+
+   public void setHostName(String hostName) {
+      this.hostName = hostName;
+   }
+
+   public int getPort() {
+      return port;
+   }
+
+   public void setPort(int port) {
+      this.port = port;
+   }
+
+   public int getBatchSize() {
+      return batchSize;
+   }
+
+   public void setBatchSize(int batchSize) {
+      this.batchSize = batchSize;
+   }
+
+   public String getCompressionType() {
+      return compressionType;
+   }
+
+   public void setCompressionType(String compressionType) {
+      this.compressionType = compressionType;
+   }
+
+   public Map&lt;String, String&gt; getProperties() {
+      Map&lt;String, String&gt; map = new HashMap&lt;&gt;();
+      map.put("hostname", hostName);
+      map.put("port", Integer.toString(port));
+      map.put("batchSize", Integer.toString(batchSize));
+      map.put(compressionType, compressionType);
+      return map;
+   }
+}</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="./_/js/site.js" data-ui-root-path="./_"></script>
+<script async src="./_/js/vendor/highlight.js"></script>
+  </body>
+</html>
