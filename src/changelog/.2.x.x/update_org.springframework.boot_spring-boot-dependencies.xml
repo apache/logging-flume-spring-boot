@@ -3,6 +3,6 @@
        xmlns="https://logging.apache.org/xml/ns"
        xsi:schemaLocation="https://logging.apache.org/xml/ns https://logging.apache.org/xml/ns/log4j-changelog-0.xsd"
        type="updated">
-  <issue id="13" link="https://github.com/apache/logging-flume-spring-boot/pull/13"/>
-  <description format="asciidoc">Update `org.springframework.boot:spring-boot-dependencies` to version `4.1.2`</description>
+  <issue id="17" link="https://github.com/apache/logging-flume-spring-boot/pull/17"/>
+  <description format="asciidoc">Update `org.springframework.boot:spring-boot-dependencies` to version `4.2.0`</description>
 </entry>
