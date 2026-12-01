@@ -55,7 +55,7 @@
 
     <!-- Dependency versions -->
     <gson.version>2.15.0</gson.version>
-    <spring-boot.version>4.1.2</spring-boot.version>
+    <spring-boot.version>4.2.0</spring-boot.version>
 
     <!-- The version shown on the download page of the website -->
     <site-flume-spring-boot.version>2.1.0</site-flume-spring-boot.version>
