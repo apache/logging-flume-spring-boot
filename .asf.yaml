@@ -27,7 +27,7 @@ notifications:
   pullrequests_bot_dependabot: robots@logging.apache.org
   discussions: dev@logging.apache.org
 github:
-  description: "Apache Flume is a distributed, reliable, and available service for efficiently collecting, aggregating, and moving large amounts of log-like data"
+  description: "Apache Flume Spring Boot lets you build Apache Flume agents as Spring Boot applications."
   homepage: https://flume.apache.org/
   labels:
     - apache
