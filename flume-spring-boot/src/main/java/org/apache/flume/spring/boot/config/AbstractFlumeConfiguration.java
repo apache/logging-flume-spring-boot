@@ -19,7 +19,6 @@ package org.apache.flume.spring.boot.config;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import org.apache.flume.Channel;
 import org.apache.flume.ChannelSelector;
@@ -33,7 +32,6 @@ import org.apache.flume.SourceRunner;
 import org.apache.flume.channel.ChannelProcessor;
 import org.apache.flume.channel.ReplicatingChannelSelector;
 import org.apache.flume.conf.Configurables;
-import org.apache.flume.conf.channel.ChannelType;
 import org.apache.flume.interceptor.Interceptor;
 import org.apache.flume.sink.DefaultSinkProcessor;
 
@@ -230,21 +228,6 @@ public abstract class AbstractFlumeConfiguration {
         selector.setChannels(channels);
         Configurables.configure(selector, createContext(params));
         return selector;
-    }
-
-    @SuppressWarnings("unchecked")
-    protected Class<? extends Channel> getChannelClass(String type) {
-        if (type == null) {
-            return null;
-        } else {
-            ChannelType channelType = null;
-            try {
-                channelType = ChannelType.valueOf(type.toUpperCase(Locale.getDefault()));
-                return Class.forName(channelType.name()).asSubclass(Channel.class);
-            } catch (Exception ex) {
-                return null;
-            }
-        }
     }
 
     /**
