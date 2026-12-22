@@ -21,6 +21,6 @@ version: ~
 start_page: index.adoc
 asciidoc:
   attributes:
-    flume-spring-boot-version: "2.1.0"
+    flume-spring-boot-version: "3.0.0"
 nav:
   - modules/ROOT/nav.adoc
