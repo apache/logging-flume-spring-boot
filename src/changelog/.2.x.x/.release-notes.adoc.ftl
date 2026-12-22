@@ -20,6 +20,6 @@ ${"[#release-notes-" + release.version?replace("[^a-zA-Z0-9]", "-", "r") + "]"}
 
 <#if release.date?has_content>Release date:: ${release.date}</#if>
 
-This release of Apache Flume Spring Boot targets Apache Flume 2.0.0 and Spring Boot 4.
+This release of Apache Flume Spring Boot supports Flume 2.0.0 and Spring Boot 4, which require Java 17 or later.
 
 <#include "../.changelog.adoc.ftl">

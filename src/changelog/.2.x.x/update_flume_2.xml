@@ -3,5 +3,7 @@
        xmlns="https://logging.apache.org/xml/ns"
        xsi:schemaLocation="https://logging.apache.org/xml/ns https://logging.apache.org/xml/ns/log4j-changelog-0.xsd"
        type="updated">
-  <description format="asciidoc">Update to Apache Flume 2.0.0 and its new artifact coordinates</description>
+  <issue id="12" link="https://github.com/apache/logging-flume-spring-boot/pull/12"/>
+  <issue id="20" link="https://github.com/apache/logging-flume-spring-boot/pull/20"/>
+  <description format="asciidoc">Update Flume to version `2.0.0`, whose artifacts are published under the `org.apache.flume` groupId and without `ng` in their names</description>
 </entry>
