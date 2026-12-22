@@ -59,37 +59,35 @@ Boot should configure the Spring Boot Maven plugin with that as the main class a
 === Component Scanning
 
 Spring Boot will automatically locate all the Spring components provided by Flume.
-However, in order for the Flume application to be configured Spring needs the
-configuration and package names used by the application in order for Spring to locate
-these components.This is accomplished in the application by providing a META-INF/spring.factories
-file that enables auto configuration for one class that will then provide the component
-scanning information for the rest of the application. For example:
+The configuration classes of the application must be listed in the
+`META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports` resource,
+one fully qualified class name per line.
+For example:
 
-META-INF/spring.factories:
+`META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`:
 
 ....
-org.springframework.boot.autoconfigure.EnableAutoConfiguration=com.sample.myapp.config.AppConfig
+com.sample.myapp.config.AppConfig
 ....
 
-com.sample.config.AppConfig.java:
+`com/sample/myapp/config/AppConfig.java`:
 
 ....
 package com.sample.myapp.config;
 
-import org.springframework.context.annotation.ComponentScan;
-import org.springframework.context.annotation.Configuration;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.context.annotation.Import;
 
-@Configuration
-@ComponentScan(basePackages="com.sample.myapp")
-public class MyConfiguration {
+@AutoConfiguration
+@Import({SourceConfig.class, SinkConfig.class})
+public class AppConfig {
 
 }
 ....
 
-This will result in all classes in the [.title-ref]#com.sample.myapp# package and
-it++`++s sub-packages being scanned by Spring for components to be included. Note
-that classes found there may also use Spring's [.title-ref]#@Import# annotation to include
-classes in other packages.
+Spring recommends that auto-configuration classes do not scan packages for components.
+Instead, list the other configuration classes of the application with `@Import`,
+or add them to the `AutoConfiguration.imports` resource.
 
 === Component Wiring
 
