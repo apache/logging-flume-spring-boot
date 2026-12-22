@@ -118,7 +118,7 @@ EOF
 announce)
     cat <<EOF
 To: flume-users@logging.apache.org, dev@logging.apache.org
-Title: [ANNOUNCE] $PROJECT_NAME \`$PROJECT_VERSION\` released
+Subject: [ANNOUNCE] $PROJECT_NAME \`$PROJECT_VERSION\` released
 
 The Apache Logging Services team is pleased to announce the \`$PROJECT_VERSION\` release of ${PROJECT_NAME}. Apache Flume is a distributed, reliable, and available service for efficiently collecting, aggregating, and moving large amounts of log data. Apache Flume Spring Boot lets Flume agents be created and configured as Spring Boot applications. For further information (support, download, etc.) see the project website[1].
 
