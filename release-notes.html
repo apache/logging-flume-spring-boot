@@ -116,24 +116,30 @@
 <h2 id="release-notes-2-x-x"><a class="anchor" href="#release-notes-2-x-x"></a>2.x.x</h2>
 <div class="sectionbody">
 <div class="paragraph">
-<p>This release of Apache Flume Spring Boot targets Apache Flume 2.0.0 and Spring Boot 4.</p>
+<p>This release of Apache Flume Spring Boot supports Flume 2.0.0 and Spring Boot 4, which require Java 17 or later.</p>
 </div>
 <div class="sect2">
-<h3 id="release-notes-2-x-x-fixed"><a class="anchor" href="#release-notes-2-x-x-fixed"></a>Fixed</h3>
+<h3 id="release-notes-2-x-x-added"><a class="anchor" href="#release-notes-2-x-x-added"></a>Added</h3>
 <div class="ulist">
 <ul>
 <li>
-<p><code>AbstractFlumeConfiguration.createChannelSelector</code> now takes the channels of the selector and assigns them before configuring it</p>
+<p>Add <code>AbstractFlumeConfiguration</code> helpers: a <code>configureSource</code> overload that accepts interceptors and <code>createSinkRunners</code> (<a href="https://github.com/apache/logging-flume-spring-boot/pull/8">8</a>)</p>
+</li>
+<li>
+<p>Add an <code>AbstractFlumeConfiguration.createChannelSelector</code> overload that assigns the channels of the selector before configuring it and deprecate the old one (<a href="https://github.com/apache/logging-flume-spring-boot/pull/12">12</a>)</p>
+</li>
+<li>
+<p>Export the public packages in the OSGi and JPMS metadata of <code>flume-spring-boot</code> (<a href="https://github.com/apache/logging-flume-spring-boot/pull/21">21</a>)</p>
 </li>
 </ul>
 </div>
 </div>
 <div class="sect2">
-<h3 id="release-notes-2-x-x-removed"><a class="anchor" href="#release-notes-2-x-x-removed"></a>Removed</h3>
+<h3 id="release-notes-2-x-x-deprecated"><a class="anchor" href="#release-notes-2-x-x-deprecated"></a>Deprecated</h3>
 <div class="ulist">
 <ul>
 <li>
-<p>Remove <code>AbstractFlumeConfiguration.getChannelClass</code>, which always returned <code>null</code> and used the <code>ChannelType</code> enum removed in Flume 2.0.0</p>
+<p>Deprecate <code>AbstractFlumeConfiguration.configureSource(Source, ChannelSelector, Map)</code>, whose <code>Map</code> parameter is ignored, in favor of <code>configureSource(Source, ChannelSelector)</code> (<a href="https://github.com/apache/logging-flume-spring-boot/pull/8">8</a>)</p>
 </li>
 </ul>
 </div>
@@ -143,25 +149,10 @@
 <div class="ulist">
 <ul>
 <li>
-<p>Update <code>com.google.code.gson:gson</code> to version <code>2.15.0</code> (<a href="https://github.com/apache/logging-flume-spring-boot/pull/13">13</a>)</p>
+<p>Update Flume to version <code>2.0.0</code>, whose artifacts are published under the <code>org.apache.flume</code> groupId and without <code>ng</code> in their names (<a href="https://github.com/apache/logging-flume-spring-boot/pull/12">12</a>, <a href="https://github.com/apache/logging-flume-spring-boot/pull/20">20</a>)</p>
 </li>
 <li>
-<p>Update to Apache Flume 2.0.0 and its new artifact coordinates</p>
-</li>
-<li>
-<p>Update <code>github/codeql-action/analyze</code> to version <code>4.39.3</code> (<a href="https://github.com/apache/logging-flume-spring-boot/pull/14">14</a>)</p>
-</li>
-<li>
-<p>Update <code>github/codeql-action/autobuild</code> to version <code>4.39.3</code> (<a href="https://github.com/apache/logging-flume-spring-boot/pull/14">14</a>)</p>
-</li>
-<li>
-<p>Update <code>github/codeql-action/init</code> to version <code>4.39.3</code> (<a href="https://github.com/apache/logging-flume-spring-boot/pull/14">14</a>)</p>
-</li>
-<li>
-<p>Update <code>org.springframework.boot:spring-boot-dependencies</code> to version <code>4.2.0</code> (<a href="https://github.com/apache/logging-flume-spring-boot/pull/17">17</a>)</p>
-</li>
-<li>
-<p>Update to Spring Boot 4 (<a href="https://github.com/apache/logging-flume-spring-boot/pull/8">8</a>, <a href="https://github.com/apache/logging-flume-spring-boot/pull/10">10</a>)</p>
+<p>Update Spring Boot to version <code>4.2.0</code> (<a href="https://github.com/apache/logging-flume-spring-boot/pull/7">7</a>, <a href="https://github.com/apache/logging-flume-spring-boot/pull/8">8</a>, <a href="https://github.com/apache/logging-flume-spring-boot/pull/10">10</a>, <a href="https://github.com/apache/logging-flume-spring-boot/pull/17">17</a>)</p>
 </li>
 </ul>
 </div>

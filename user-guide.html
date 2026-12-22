@@ -161,42 +161,40 @@ Boot should configure the Spring Boot Maven plugin with that as the main class a
 <h3 id="_component_scanning"><a class="anchor" href="#_component_scanning"></a>Component Scanning</h3>
 <div class="paragraph">
 <p>Spring Boot will automatically locate all the Spring components provided by Flume.
-However, in order for the Flume application to be configured Spring needs the
-configuration and package names used by the application in order for Spring to locate
-these components.This is accomplished in the application by providing a META-INF/spring.factories
-file that enables auto configuration for one class that will then provide the component
-scanning information for the rest of the application. For example:</p>
+The configuration classes of the application must be listed in the
+<code>META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports</code> resource,
+one fully qualified class name per line.
+For example:</p>
 </div>
 <div class="paragraph">
-<p>META-INF/spring.factories:</p>
+<p><code>META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports</code>:</p>
 </div>
 <div class="literalblock">
 <div class="content">
-<pre>org.springframework.boot.autoconfigure.EnableAutoConfiguration=com.sample.myapp.config.AppConfig</pre>
+<pre>com.sample.myapp.config.AppConfig</pre>
 </div>
 </div>
 <div class="paragraph">
-<p>com.sample.config.AppConfig.java:</p>
+<p><code>com/sample/myapp/config/AppConfig.java</code>:</p>
 </div>
 <div class="literalblock">
 <div class="content">
 <pre>package com.sample.myapp.config;
 
-import org.springframework.context.annotation.ComponentScan;
-import org.springframework.context.annotation.Configuration;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
+import org.springframework.context.annotation.Import;
 
-@Configuration
-@ComponentScan(basePackages="com.sample.myapp")
-public class MyConfiguration {
+@AutoConfiguration
+@Import({SourceConfig.class, SinkConfig.class})
+public class AppConfig {
 
 }</pre>
 </div>
 </div>
 <div class="paragraph">
-<p>This will result in all classes in the <span class="title-ref">com.sample.myapp</span> package and
-it`s sub-packages being scanned by Spring for components to be included. Note
-that classes found there may also use Spring&#8217;s <span class="title-ref">@Import</span> annotation to include
-classes in other packages.</p>
+<p>Spring recommends that auto-configuration classes do not scan packages for components.
+Instead, list the other configuration classes of the application with <code>@Import</code>,
+or add them to the <code>AutoConfiguration.imports</code> resource.</p>
 </div>
 </div>
 <div class="sect2">
