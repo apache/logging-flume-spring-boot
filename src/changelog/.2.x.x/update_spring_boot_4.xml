@@ -3,7 +3,9 @@
        xmlns="https://logging.apache.org/xml/ns"
        xsi:schemaLocation="https://logging.apache.org/xml/ns https://logging.apache.org/xml/ns/log4j-changelog-0.xsd"
        type="updated">
+  <issue id="7" link="https://github.com/apache/logging-flume-spring-boot/pull/7"/>
   <issue id="8" link="https://github.com/apache/logging-flume-spring-boot/pull/8"/>
   <issue id="10" link="https://github.com/apache/logging-flume-spring-boot/pull/10"/>
-  <description format="asciidoc">Update to Spring Boot 4</description>
+  <issue id="17" link="https://github.com/apache/logging-flume-spring-boot/pull/17"/>
+  <description format="asciidoc">Update Spring Boot to version `4.2.0`</description>
 </entry>

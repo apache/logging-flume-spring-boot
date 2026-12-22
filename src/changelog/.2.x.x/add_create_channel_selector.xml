@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<entry xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns="https://logging.apache.org/xml/ns"
+       xsi:schemaLocation="https://logging.apache.org/xml/ns https://logging.apache.org/xml/ns/log4j-changelog-0.xsd"
+       type="added">
+  <issue id="12" link="https://github.com/apache/logging-flume-spring-boot/pull/12"/>
+  <description format="asciidoc">Add an `AbstractFlumeConfiguration.createChannelSelector` overload that assigns the channels of the selector before configuring it and deprecate the old one</description>
+</entry>
