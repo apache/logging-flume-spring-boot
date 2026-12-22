@@ -101,7 +101,8 @@ public abstract class AbstractFlumeConfiguration {
         source.setName(name);
         ChannelSelector channelSelector = selector != null ? selector : new ReplicatingChannelSelector();
         Configurables.configure(source, createContext(params));
-        return configureSource(source, channelSelector);
+        source.setChannelProcessor(new ChannelProcessor(channelSelector, interceptors));
+        return SourceRunner.forSource(source);
     }
 
     /**
