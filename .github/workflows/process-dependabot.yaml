@@ -45,4 +45,4 @@ jobs:
       pull-requests: write
     with:
       # The path to the changelog directory for the current development branch.
-      changelog-path: src/changelog/.3.x.x
+      changelog-path: src/changelog/.2.x.x

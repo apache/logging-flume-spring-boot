@@ -118,6 +118,21 @@ public abstract class AbstractFlumeConfiguration {
     }
 
     /**
+     * Set up an already configured Source for processing.
+     * @param source The Source.
+     * @param selector The Channel Selector.
+     * @param params Ignored.
+     * @return The SourceRunner.
+     * @param <T> The Source Class.
+     * @deprecated Use {@link #configureSource(Source, ChannelSelector)} instead.
+     */
+    @Deprecated
+    protected <T extends Source> SourceRunner configureSource(
+            final T source, final ChannelSelector selector, final Map<String, String> params) {
+        return configureSource(source, selector);
+    }
+
+    /**
      * Set up already configured Sinks for processing.
      * @param params The SinkProcessor's parameters.
      * @param clazz The SinkProcessor Class.
@@ -208,6 +223,27 @@ public abstract class AbstractFlumeConfiguration {
         Configurables.configure(sink, createContext(params));
         sink.setChannel(channel);
         return sink;
+    }
+
+    /**
+     * Create the channel selector and configure it.
+     * <p>The channels of the selector are not set.</p>
+     * @param clazz  The Selector class.
+     * @param params The configuration parameters.
+     * @return The ChannelSelector.
+     * @deprecated Use {@link #createChannelSelector(Class, List, Map)} instead.
+     */
+    @Deprecated
+    protected ChannelSelector createChannelSelector(
+            Class<? extends ChannelSelector> clazz, Map<String, String> params) {
+        ChannelSelector selector;
+        try {
+            selector = clazz.getDeclaredConstructor().newInstance();
+        } catch (Exception ex) {
+            throw new FlumeException("Unable to create channel selector " + clazz.getName(), ex);
+        }
+        Configurables.configure(selector, createContext(params));
+        return selector;
     }
 
     /**
