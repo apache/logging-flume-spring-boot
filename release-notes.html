@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Release notes :: Apache Flume Spring Boot</title>
+    <link rel="canonical" href="https://logging.apache.org/flume/2.x/spring-boot/release-notes.html">
+    <meta name="generator" content="Antora 3.2.3">
+    <link rel="stylesheet" href="./_/css/site.css">
+  </head>
+  <body class="article">
+<header class="header">
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <a class="navbar-item" href="https://logging.apache.org/flume/2.x/spring-boot">Apache Flume Spring Boot</a>
+      <button class="navbar-burger" aria-controls="topbar-nav" aria-expanded="false" aria-label="Toggle main menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <div id="topbar-nav" class="navbar-menu">
+      <div class="navbar-end">
+        <a class="navbar-item" href="#">Home</a>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Products</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Product A</a>
+            <a class="navbar-item" href="#">Product B</a>
+            <a class="navbar-item" href="#">Product C</a>
+          </div>
+        </div>
+        <div class="navbar-item has-dropdown is-hoverable">
+          <a class="navbar-link" href="#">Services</a>
+          <div class="navbar-dropdown">
+            <a class="navbar-item" href="#">Service A</a>
+            <a class="navbar-item" href="#">Service B</a>
+            <a class="navbar-item" href="#">Service C</a>
+          </div>
+        </div>
+        <div class="navbar-item">
+          <span class="control">
+            <a class="button is-primary" href="#">Download</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<div class="body">
+<div class="nav-container" data-component="ROOT" data-version="">
+  <aside class="nav">
+    <div class="panels">
+<div class="nav-panel-menu is-active" data-panel="menu">
+  <nav class="nav-menu">
+    <button class="nav-menu-toggle" aria-label="Toggle expand/collapse all" style="display: none"></button>
+    <h3 class="title"><a href="index.html">Apache Flume Spring Boot</a></h3>
+<ul class="nav-list">
+  <li class="nav-item" data-depth="0">
+<ul class="nav-list">
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="index.html">Home</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="user-guide.html">User Guide</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="download.html">Download</a>
+  </li>
+  <li class="nav-item is-current-page" data-depth="1">
+    <a class="nav-link" href="release-notes.html">Release Notes</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="source.html">Source Repository</a>
+  </li>
+  <li class="nav-item" data-depth="1">
+    <a class="nav-link" href="/flume/2.x/index.html">Apache Flume</a>
+  </li>
+</ul>
+  </li>
+</ul>
+  </nav>
+</div>
+<div class="nav-panel-explore" data-panel="explore">
+  <div class="context">
+    <span class="title">Apache Flume Spring Boot</span>
+    <span class="version"></span>
+  </div>
+  <ul class="components">
+    <li class="component is-current">
+      <div class="title"><a href="index.html">Apache Flume Spring Boot</a></div>
+    </li>
+  </ul>
+</div>
+    </div>
+  </aside>
+</div>
+<main class="article">
+<div class="toolbar" role="navigation">
+<button class="nav-toggle"></button>
+  <a href="index.html" class="home-link"></a>
+<nav class="breadcrumbs" aria-label="breadcrumbs">
+  <ul>
+    <li><a href="index.html">Apache Flume Spring Boot</a></li>
+    <li><a href="release-notes.html">Release Notes</a></li>
+  </ul>
+</nav>
+</div>
+  <div class="content">
+<aside class="toc sidebar" data-title="Contents" data-levels="1">
+  <div class="toc-menu"></div>
+</aside>
+<article class="doc">
+<h1 class="page">Release notes</h1>
+<div class="sect1">
+<h2 id="release-notes-2-1-0"><a class="anchor" href="#release-notes-2-1-0"></a>2.1.0</h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Release date</dt>
+<dd>
+<p>2026-12-22</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>This release of Apache Flume Spring Boot supports Flume 2.0.0 and Spring Boot 4, which require Java 17 or later.</p>
+</div>
+<div class="sect2">
+<h3 id="release-notes-2-1-0-added"><a class="anchor" href="#release-notes-2-1-0-added"></a>Added</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Add <code>AbstractFlumeConfiguration</code> helpers: a <code>configureSource</code> overload that accepts interceptors and <code>createSinkRunners</code> (<a href="https://github.com/apache/logging-flume-spring-boot/pull/8">8</a>)</p>
+</li>
+<li>
+<p>Add an <code>AbstractFlumeConfiguration.createChannelSelector</code> overload that assigns the channels of the selector before configuring it and deprecate the old one (<a href="https://github.com/apache/logging-flume-spring-boot/pull/12">12</a>)</p>
+</li>
+<li>
+<p>Export the public packages in the OSGi and JPMS metadata of <code>flume-spring-boot</code> (<a href="https://github.com/apache/logging-flume-spring-boot/pull/21">21</a>)</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="release-notes-2-1-0-deprecated"><a class="anchor" href="#release-notes-2-1-0-deprecated"></a>Deprecated</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Deprecate <code>AbstractFlumeConfiguration.configureSource(Source, ChannelSelector, Map)</code>, whose <code>Map</code> parameter is ignored, in favor of <code>configureSource(Source, ChannelSelector)</code> (<a href="https://github.com/apache/logging-flume-spring-boot/pull/8">8</a>)</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="sect2">
+<h3 id="release-notes-2-1-0-updated"><a class="anchor" href="#release-notes-2-1-0-updated"></a>Updated</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Update Flume to version <code>2.0.0</code>, whose artifacts are published under the <code>org.apache.flume</code> groupId and without <code>ng</code> in their names (<a href="https://github.com/apache/logging-flume-spring-boot/pull/12">12</a>, <a href="https://github.com/apache/logging-flume-spring-boot/pull/20">20</a>)</p>
+</li>
+<li>
+<p>Update Spring Boot to version <code>4.2.0</code> (<a href="https://github.com/apache/logging-flume-spring-boot/pull/7">7</a>, <a href="https://github.com/apache/logging-flume-spring-boot/pull/8">8</a>, <a href="https://github.com/apache/logging-flume-spring-boot/pull/10">10</a>, <a href="https://github.com/apache/logging-flume-spring-boot/pull/17">17</a>)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="release-notes-2-0-0"><a class="anchor" href="#release-notes-2-0-0"></a>2.0.0</h2>
+<div class="sectionbody">
+<div class="dlist">
+<dl>
+<dt class="hdlist1">Release date</dt>
+<dd>
+<p>2023-04-02</p>
+</dd>
+</dl>
+</div>
+<div class="paragraph">
+<p>This is the first release of Apache Flume Spring Boot as a standalone project.</p>
+</div>
+<div class="sect2">
+<h3 id="release-notes-2-0-0-fixed"><a class="anchor" href="#release-notes-2-0-0-fixed"></a>Fixed</h3>
+<div class="ulist">
+<ul>
+<li>
+<p>Require applications to define a configuration class containing the appropriate <code>@ComponentScan</code> declaration in <code>spring.factories</code>. (<a href="https://github.com/apache/logging-flume-spring-boot/issues/1">1</a>)</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</article>
+  </div>
+</main>
+</div>
+<footer class="footer">
+  <p>This page was built using the Antora default UI.</p>
+  <p>The source code for this UI is licensed under the terms of the MPL-2.0 license.</p>
+</footer>
+<script id="site-script" src="./_/js/site.js" data-ui-root-path="./_"></script>
+<script async src="./_/js/vendor/highlight.js"></script>
+  </body>
+</html>
