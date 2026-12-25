@@ -1,0 +1,13 @@
+publish:
+  whoami: main-site-pro-out
+  subdir: content/flume/2.x/spring-boot
+
+
+# INFRA cannot handle change sets bigger than a certain size: https://the-asf.slack.com/archives/CBX4TSBQ8/p1709724983391709
+# This file will be used to push a small commit to help the INFRA to recover.
+#
+# Random values to cause a change:
+#
+# - Seed: 24262
+# - Commit ID: c09f52fc15e8a37ddd5e07de089e3c017ff12e2b
+# - Timestamp: 2026-12-25T22:36:33Z
